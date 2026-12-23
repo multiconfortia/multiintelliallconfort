@@ -11,7 +11,7 @@
 <meta name="robots" content="<%= indexable ? 'index,follow' : 'noindex,nofollow' %>">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
-<meta property="og:site_name" content="MULTICONFORT">
+<meta property="og:site_name" content="MULTICONFORT INGENIERIA AMBIENTAL">
 <meta property="og:title" content="<%= seo.title %>">
 <meta property="og:description" content="<%= seo.description %>">
 <meta property="og:url" content="<%= seo.canonical %>">
@@ -33,7 +33,7 @@
       "inLanguage": "es-MX",
       "isPartOf": {
         "@type": "WebSite",
-        "name": "MULTICONFORT",
+        "name": "MULTICONFORT INGENIERIA AMBIENTAL",
         "url": "https://www.multiconfort.com.mx/"
       },
       "mainEntity": {
@@ -49,7 +49,7 @@
       "url": seo.canonical,
       "provider": {
         "@type": "Organization",
-        "name": "MULTICONFORT",
+        "name": "MULTICONFORT INGENIERIA AMBIENTAL",
         "url": "https://www.multiconfort.com.mx/"
       }
     }
@@ -112,6 +112,19 @@ figcaption{font-size:13px;color:#667}
 <h2>Conclusión</h2>
 <p><%= contenido.conclusion %></p>
 </div>
+
+<% if (typeof enlaces_relacionados !== "undefined" &&
+  Array.isArray(enlaces_relacionados) &&
+  enlaces_relacionados.length) { %>
+<section class="relacionados">
+  <h2>Soluciones relacionadas</h2>
+  <ul>
+    <% enlaces_relacionados.forEach(function(enlace) { %>
+      <li><a href="<%= enlace.url %>"><%= enlace.titulo %></a></li>
+    <% }); %>
+  </ul>
+</section>
+<% } %>
 </article>
 <% if(llamada_accion){ %>
 <section class="cta">
