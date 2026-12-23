@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<title><%= seo.title %></title>
+<meta name="description" content="<%= seo.description %>">
+<link rel="canonical" href="<%= seo.canonical %>">
+<meta name="robots" content="<%= indexable ? 'index,follow' : 'noindex,nofollow' %>">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="MULTICONFORT">
+<meta property="og:title" content="<%= seo.title %>">
+<meta property="og:description" content="<%= seo.description %>">
+<meta property="og:url" content="<%= seo.canonical %>">
+<meta property="og:image" content="https://www.multiconfort.com.mx<%= imagenes && imagenes.length ? imagenes[0].url : '/images/contenidos/sistemas-vrf-multiconfort.png' %>">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= seo.title %>">
+<meta name="twitter:description" content="<%= seo.description %>">
+<meta name="twitter:image" content="https://www.multiconfort.com.mx<%= imagenes && imagenes.length ? imagenes[0].url : '/images/contenidos/sistemas-vrf-multiconfort.png' %>">
+<script type="application/ld+json">
+<%- JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": seo.title,
+      "description": seo.description,
+      "url": seo.canonical,
+      "inLanguage": "es-MX",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MULTICONFORT",
+        "url": "https://www.multiconfort.com.mx/"
+      },
+      "mainEntity": {
+        "@id": seo.canonical + "#servicio"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": seo.canonical + "#servicio",
+      "name": "Ingeniería y soluciones de sistemas VRF",
+      "serviceType": "Diseño, selección e integración de sistemas VRF",
+      "description": seo.description,
+      "url": seo.canonical,
+      "provider": {
+        "@type": "Organization",
+        "name": "MULTICONFORT",
+        "url": "https://www.multiconfort.com.mx/"
+      }
+    }
+  ]
+}).replace(/</g, "\\u003c") %>
+</script>
+<style>
+:root{--azul:#00294D;--verde:#20B866}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#263746;line-height:1.75;background:#f5f8fb}
+header{background:var(--azul);color:white;padding:22px max(5%,calc((100% - 1100px)/2))}
+header a{color:white;text-decoration:none;font-weight:bold;font-size:22px}
+main{max-width:1100px;margin:38px auto;padding:0 22px}
+article,.intro,.conclusion,.cta{background:white;padding:30px;margin-bottom:22px;border-radius:10px;box-shadow:0 3px 15px #00294d12}
+h1,h2{color:var(--azul);line-height:1.3}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:25px}
+p{white-space:pre-line}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;border-radius:8px}
+figcaption{font-size:13px;color:#667}
+.cta{background:var(--azul);color:white;text-align:center;padding:38px}
+.cta h2{color:white}
+.cta a{display:inline-block;background:var(--verde);color:white;padding:13px 25px;border-radius:5px;text-decoration:none;font-weight:bold}
+
+@media(max-width:600px){main{margin:20px auto}.intro,article,.conclusion{padding:22px}}
+.marcas{background:white;padding:30px;margin:22px 0;border-radius:10px;box-shadow:0 3px 15px #00294d12}.marcas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:20px}.marca{border:1px solid #dce5ed;border-radius:8px;padding:18px;text-align:center;background:#f8fafc}.marca strong,.marca span{display:block}.marca span{font-size:13px;color:#667;margin-top:5px}
+</style>
+</head>
+<body>
+<%- include("../partials/navbar") %>
+<main>
+<article>
+<h1><%= seo.title %></h1>
+<div class="intro"><p><%= contenido.introduccion %></p></div>
+<% contenido.secciones.forEach(function(seccion){ %>
+<section>
+<h2><%= seccion.titulo %></h2>
+<p><%= seccion.texto %></p>
+</section>
+<% }); %>
+<% if(typeof fabricantes !== "undefined" && Array.isArray(fabricantes) && fabricantes.length){ %>
+<section class="marcas">
+<h2>Fabricantes y tecnologías</h2>
+<p>Opciones tecnológicas para evaluación y selección de acuerdo con los requerimientos de cada proyecto.</p>
+<div class="marcas-grid">
+<% fabricantes.forEach(function(f){ %>
+<div class="marca"><strong><%= f.nombre %></strong><% if(f.linea){ %><span><%= f.linea %></span><% } %></div>
+<% }); %>
+</div>
+</section>
+<% } %>
+<% if(imagenes && imagenes.length){ imagenes.forEach(function(imagen, indice){ %>
+<figure>
+<img src="<%= imagen.url %>" alt="<%= imagen.alt %>" loading="<%= indice === 0 ? 'eager' : 'lazy' %>" fetchpriority="<%= indice === 0 ? 'high' : 'auto' %>" decoding="async">
+<% if(imagen.pie){ %><figcaption><%= imagen.pie %></figcaption><% } %>
+</figure>
+<% }); } %>
+<div class="conclusion">
+<h2>Conclusión</h2>
+<p><%= contenido.conclusion %></p>
+</div>
+</article>
+<% if(llamada_accion){ %>
+<section class="cta">
+<h2><%= llamada_accion.titulo %></h2>
+<p><%= llamada_accion.texto %></p>
+<a href="/cotizacion"><%= llamada_accion.texto_boton %></a>
+</section>
+<% } %>
+</main>
+<%- include("../partials/footer") %>
+<%- include("../partials/whatsapp") %>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/search.js"></script>
+</body>
+</html>

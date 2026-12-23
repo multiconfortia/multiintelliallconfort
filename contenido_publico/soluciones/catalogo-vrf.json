@@ -1,0 +1,99 @@
+{
+  "id": "CAT-VRF-0001",
+  "nombre": "Catálogo de soluciones VRF",
+  "version": "1.0",
+  "activo": true,
+  "ultima_actualizacion": "2026-12-22",
+  "soluciones": [
+    {
+      "id": "VRF-001",
+      "nombre": "Sistemas VRF",
+      "slug": "sistemas-vrf",
+      "tipo": "pagina-principal",
+      "titulo_seo": "Sistemas VRF: Diseño e Instalación HVAC | MULTICONFORT",
+      "estado": "publicado",
+      "indexable": true
+    },
+    {
+      "id": "VRF-002",
+      "nombre": "VRF con recuperación de calor",
+      "slug": "vrf-recuperacion-calor",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "Sistemas VRF con Recuperación de Calor | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    },
+    {
+      "id": "VRF-003",
+      "nombre": "VRF bomba de calor",
+      "slug": "vrf-bomba-calor",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "Sistemas VRF Bomba de Calor | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    },
+    {
+      "id": "VRF-004",
+      "nombre": "VRF para edificios comerciales",
+      "slug": "vrf-edificios-comerciales",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "VRF para Edificios Comerciales | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    },
+    {
+      "id": "VRF-005",
+      "nombre": "VRF para hoteles y hospitales",
+      "slug": "vrf-hoteles-hospitales",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "Sistemas VRF para Hoteles y Hospitales | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    },
+    {
+      "id": "VRF-006",
+      "nombre": "Ingeniería y diseño VRF",
+      "slug": "ingenieria-diseno-vrf",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "Ingeniería y Diseño de Sistemas VRF | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    },
+    {
+      "id": "VRF-007",
+      "nombre": "Instalación y puesta en marcha VRF",
+      "slug": "instalacion-puesta-marcha-vrf",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "Instalación y Puesta en Marcha VRF | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    },
+    {
+      "id": "VRF-008",
+      "nombre": "Mantenimiento de sistemas VRF",
+      "slug": "mantenimiento-sistemas-vrf",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "Mantenimiento de Sistemas VRF | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    },
+    {
+      "id": "VRF-009",
+      "nombre": "Fabricantes y tecnologías VRF",
+      "slug": "fabricantes-tecnologias-vrf",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "Fabricantes y Tecnologías VRF | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    },
+    {
+      "id": "VRF-010",
+      "nombre": "Integración VRF con BMS e IoT",
+      "slug": "integracion-vrf-bms-iot",
+      "tipo": "pagina-especializada",
+      "titulo_seo": "Integración VRF con BMS e IoT | MULTICONFORT",
+      "estado": "borrador",
+      "indexable": false
+    }
+  ]
+}

@@ -28,6 +28,11 @@ module.exports = function () {
 
     const app = express();
 
+    // CATALOGO PUBLICO DE SOLUCIONES VRF
+    const catalogoVrfPath = path.join(__dirname, "../contenido_publico/soluciones/catalogo-vrf.json");
+    const catalogoVrf = JSON.parse(fs.readFileSync(catalogoVrfPath, "utf8"));
+    app.locals.catalogoVrf = catalogoVrf.soluciones;
+
     // =========================
     // MIDDLEWARES
     // =========================
@@ -206,6 +211,22 @@ app.get("/soluciones", (req, res) => {
 
 });
 
+
+// RUTA DINAMICA CONTENIDO PUBLICO
+app.get("/soluciones/:slug", (req, res) => {
+    const slug = req.params.slug;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return res.status(404).send("Contenido no disponible");
+    const archivo = path.join(__dirname, "../contenido_publico/soluciones", slug + ".json");
+    if (!fs.existsSync(archivo)) return res.status(404).send("Contenido no disponible");
+    try {
+        const registro = JSON.parse(fs.readFileSync(archivo, "utf8"));
+        if (registro.slug !== slug || registro.estado !== "publicado" || registro.indexable !== true) return res.status(404).send("Contenido no disponible");
+        return res.render("contenido/pagina", registro);
+    } catch (error) {
+        console.error("Error al cargar contenido publico:", error.message);
+        return res.status(500).send("Error al cargar el contenido");
+    }
+});
 
 app.get("/tecnologia", (req, res) => {
 
