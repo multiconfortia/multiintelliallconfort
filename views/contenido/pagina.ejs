@@ -120,7 +120,13 @@ figcaption{font-size:13px;color:#667}
   <h2>Soluciones relacionadas</h2>
   <ul>
     <% enlaces_relacionados.forEach(function(enlace) { %>
-      <li><a href="<%= enlace.url %>"><%= enlace.titulo %></a></li>
+ <li>
+    <% if (enlace.disponible) { %>
+        <a href="<%= enlace.url %>"><%= enlace.titulo %></a>
+    <% } else { %>
+        <span class="enlace-pendiente"><%= enlace.titulo %></span>
+    <% } %>
+</li>
     <% }); %>
   </ul>
 </section>

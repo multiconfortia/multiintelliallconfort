@@ -221,7 +221,50 @@ app.get("/soluciones/:slug", (req, res) => {
     try {
         const registro = JSON.parse(fs.readFileSync(archivo, "utf8"));
         if (registro.slug !== slug || registro.estado !== "publicado" || registro.indexable !== true) return res.status(404).send("Contenido no disponible");
-        return res.render("contenido/pagina", registro);
+if (Array.isArray(registro.enlaces_relacionados)) {
+    registro.enlaces_relacionados = registro.enlaces_relacionados.map(enlace => {
+        const prefijo = "/soluciones/";
+        const url = enlace.url || "";
+
+        if (!url.startsWith(prefijo) || !url.endsWith("/")) {
+            return { ...enlace, disponible: false };
+        }
+
+        const destino = url.slice(prefijo.length, -1);
+
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(destino)) {
+            return { ...enlace, disponible: false };
+        }
+
+        const archivoDestino = path.join(
+            __dirname,
+            "../contenido_publico/soluciones",
+            destino + ".json"
+        );
+
+        try {
+            if (!fs.existsSync(archivoDestino)) {
+                return { ...enlace, disponible: false };
+            }
+
+            const relacionado = JSON.parse(
+                fs.readFileSync(archivoDestino, "utf8")
+            );
+
+            return {
+                ...enlace,
+                disponible:
+                    relacionado.slug === destino &&
+                    relacionado.estado === "publicado" &&
+                    relacionado.indexable === true
+            };
+        } catch (error) {
+            return { ...enlace, disponible: false };
+        }
+    });
+}
+
+return res.render("contenido/pagina", registro);
     } catch (error) {
         console.error("Error al cargar contenido publico:", error.message);
         return res.status(500).send("Error al cargar el contenido");
