@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+<title>Simulador Térmico Virtual y Termostato Inteligente | MULTICONFORT</title>
+
+<meta name="description" content="Experimenta un simulador térmico virtual de MULTICONFORT. Controla temperaturas, calefacción y refrigeración, y descubre cómo funciona un sistema inteligente de control HVACR.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<link rel="canonical" href="https://www.multiconfort.com.mx/control-termico/">
+
+<meta name="author" content="MULTICONFORT INGENIERÍA AMBIENTAL">
+<meta name="theme-color" content="#12304a">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="MULTICONFORT INGENIERÍA AMBIENTAL">
+<meta property="og:title" content="Simulador Térmico Virtual | MULTICONFORT">
+<meta property="og:description" content="Explora una experiencia interactiva de simulación térmica, termostatos y control HVACR.">
+<meta property="og:url" content="https://www.multiconfort.com.mx/control-termico/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Simulador Térmico Virtual | MULTICONFORT">
+<meta name="twitter:description" content="Experimenta el control térmico inteligente mediante una habitación virtual interactiva.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Simulador Térmico Virtual y Termostato Inteligente",
+  "description": "Experiencia interactiva de simulación térmica, calefacción, refrigeración y control HVACR.",
+  "url": "https://www.multiconfort.com.mx/control-termico/",
+  "inLanguage": "es-MX",
+  "publisher": {
+    "@type": "Organization",
+    "name": "MULTICONFORT INGENIERÍA AMBIENTAL",
+    "url": "https://www.multiconfort.com.mx/"
+  }
+}
+</script>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/control-termico/control-termico.css">
+</head>
+
+<body>
+
+<%- include('../partials/navbar') %>
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Control Térmico Inteligente</h1>
+        <p>Simulación dinámica de espacios y sistemas HVACR</p>
+    </div>
+</section>
+
+<section class="section-light thermal-section">
+    <div class="container">
+
+        <div class="thermal-heading">
+            <div>
+                <span class="thermal-kicker">MULTICONFORT · EXPERIENCIA VIRTUAL</span>
+                <h2>Mi espacio térmico</h2>
+                <p>Experimenta cómo responde un espacio ante diferentes condiciones ambientales.</p>
+            </div>
+            <span class="simulation-status" id="simulationStatus">SIMULACIÓN DETENIDA</span>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <div class="thermal-room" id="thermalRoom">
+
+                    <div class="room-topline">
+                        <span>ESPACIO VIRTUAL 001</span>
+                        <span id="roomMode">MODO OFF</span>
+                    </div>
+
+                    <div class="room-window">
+                        <div class="window-sky"></div>
+                        <div class="window-ground"></div>
+                        <div class="window-frame-v"></div>
+                        <div class="window-frame-h"></div>
+                    </div>
+
+                    <div class="room-wall">
+                        <div class="room-thermometer">
+                            <span>TEMPERATURA INTERIOR</span>
+                            <strong id="roomTemperature">19.0 °C</strong>
+                            <span id="roomCondition">Ambiente inicial</span>
+                        </div>
+
+                        <div class="airflow" id="airflow">
+                            <span></span><span></span><span></span>
+                        </div>
+
+                        <div class="room-unit">
+                            <div class="unit-display" id="unitDisplay">OFF</div>
+                            <div class="unit-grille"></div>
+                        </div>
+                    </div>
+
+                    <div class="room-floor">
+                        <div class="floor-shadow"></div>
+                    </div>
+
+                    <div class="room-caption">
+                        <span>Representación conceptual del recinto</span>
+                        <span id="elapsedTime">Tiempo simulado: 00:00</span>
+                    </div>
+
+                </div>
+
+                <div class="thermal-readings">
+                    <div class="reading-card">
+                        <span>EXTERIOR</span>
+                        <strong id="outdoorDisplay">14.0 °C</strong>
+                    </div>
+                    <div class="reading-card">
+                        <span>INTERIOR</span>
+                        <strong id="indoorDisplay">19.0 °C</strong>
+                    </div>
+                    <div class="reading-card">
+                        <span>OBJETIVO</span>
+                        <strong id="targetDisplay">22.0 °C</strong>
+                    </div>
+                    <div class="reading-card">
+                        <span>ACTUADOR</span>
+                        <strong id="actuatorDisplay">INACTIVO</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="thermal-console">
+
+                    <span class="thermal-kicker">CONSOLA DE OPERACIÓN</span>
+                    <h3>Termostato virtual</h3>
+
+                    <div class="setpoint-panel">
+                        <span>TEMPERATURA DESEADA</span>
+                        <div class="setpoint-value">
+                            <button type="button" id="lowerSetpoint" aria-label="Disminuir temperatura">−</button>
+                            <strong id="setpointDisplay">22.0</strong>
+                            <button type="button" id="raiseSetpoint" aria-label="Aumentar temperatura">+</button>
+                        </div>
+                        <span>°C · SETPOINT</span>
+                    </div>
+
+                    <label for="outdoorTemperature">Temperatura exterior simulada</label>
+                    <div class="range-value"><strong id="outdoorValue">14</strong> °C</div>
+                    <input type="range" id="outdoorTemperature" min="-10" max="45" value="14">
+
+                    <label for="initialTemperature">Temperatura inicial interior</label>
+                    <div class="range-value"><strong id="initialValue">19</strong> °C</div>
+                    <input type="range" id="initialTemperature" min="5" max="40" value="19">
+
+                    <hr>
+
+                    <label>Modo de operación</label>
+                    <div class="mode-grid">
+                        <button type="button" data-mode="OFF" class="mode-button active">OFF</button>
+                        <button type="button" data-mode="HEAT" class="mode-button">HEAT</button>
+                        <button type="button" data-mode="COOL" class="mode-button">COOL</button>
+                        <button type="button" data-mode="AUTO" class="mode-button">AUTO</button>
+                    </div>
+
+                    <div class="controller-state">
+                        <span>ESTADO DEL SISTEMA</span>
+                        <strong id="controllerState">En espera</strong>
+                        <p id="controllerMessage">Selecciona un modo e inicia la simulación.</p>
+                    </div>
+
+                    <div class="simulation-actions">
+                        <button type="button" id="startSimulation" class="start-button">INICIAR SIMULACIÓN</button>
+                        <button type="button" id="pauseSimulation" class="pause-button">PAUSAR</button>
+                        <button type="button" id="resetSimulation" class="reset-button">REINICIAR</button>
+                    </div>
+
+                    <p class="simulation-note">
+                        Entorno exclusivamente virtual. No existe conexión con equipos físicos.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+    </section>  <!-- Cierre de la sección del simulador -->
+
+    <section class="section-light thermal-platform">
+    <div class="container">
+
+        <h2>Plataforma HVACR independiente del fabricante</h2>
+
+        <p>
+            MULTICONFORT INGENIERÍA AMBIENTAL impulsa una arquitectura
+            tecnológica independiente del fabricante, diseñada para
+            integrar, supervisar y controlar diferentes dispositivos
+            de climatización, refrigeración industrial y automatización.
+        </p>
+
+        <p>
+            La plataforma <strong>#multiIntelliAllConfort</strong>
+            busca conectar controladores, sensores, actuadores y equipos
+            HVACR dentro de un mismo ecosistema inteligente, sin depender
+            de una sola marca o familia de productos.
+        </p>
+
+        <h3>Integración de controladores multimarca</h3>
+
+        <p>
+            La arquitectura contempla la incorporación progresiva de
+            dispositivos de fabricantes como Full Gauge, Danfoss, Carel,
+            Dixell, Schneider Electric y Siemens, además de controladores
+            propios, PLC y desarrollos especializados.
+        </p>
+
+        <p>
+            La integración depende de la disponibilidad de interfaces,
+            protocolos y documentación técnica. Según cada dispositivo,
+            pueden desarrollarse drivers para comunicaciones Modbus,
+            BACnet, MQTT, API y entradas o salidas físicas.
+        </p>
+
+        <h3>Drivers y Device Manager: una arquitectura común</h3>
+
+        <p>
+            Mediante MC-DDL, Device Manager y una arquitectura modular
+            de drivers, MULTICONFORT busca normalizar la comunicación
+            con diferentes dispositivos y llevar sus variables al mismo
+            entorno de supervisión y control.
+        </p>
+
+        <p>
+            De esta manera, controladores como TC900E Log, TTV4B y los
+            futuros desarrollos destinados a racks de refrigeración,
+            sistemas de bombeo y otras aplicaciones HVACR pueden formar
+            parte de una misma plataforma, mediante sus correspondientes
+            procesos de integración y validación.
+        </p>
+
+        <h3>De la simulación térmica al control físico</h3>
+
+        <p>
+            El simulador térmico virtual permite experimentar con
+            temperaturas, consignas, calefacción, refrigeración y
+            comportamiento de espacios sin necesidad de conectar
+            inicialmente equipos físicos.
+        </p>
+
+        <p>
+            La arquitectura está concebida para evolucionar hacia la
+            incorporación de sensores y actuadores reales mediante
+            interfaces y drivers específicos, conservando la separación
+            entre el motor térmico, la lógica de control y la capa
+            de comunicación con los dispositivos.
+        </p>
+
+        <p>
+            <strong>
+                Un mismo ecosistema MULTICONFORT IA para simular,
+                integrar, supervisar y evolucionar soluciones HVACR.
+            </strong>
+        </p>
+
+    </div>
+</section>
+
+    
+<%- include('../partials/footer') %>
+<%- include('../partials/whatsapp') %>
+
+<script src="/control-termico/control-termico.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

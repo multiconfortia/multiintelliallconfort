@@ -1,0 +1,528 @@
+```css
+/* MULTICONFORT - CONTROL TERMICO */
+
+.thermal-section {
+    padding: 55px 0 70px;
+    background: #f3f6f9;
+    color: #243447;
+}
+
+.thermal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.thermal-heading h2 {
+    font-weight: 750;
+    margin: 8px 0;
+}
+
+.thermal-heading p {
+    color: #64748b;
+    margin: 0;
+}
+
+.thermal-kicker {
+    color: #1686a5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.simulation-status {
+    padding: 10px 15px;
+    border-radius: 30px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* HABITACION VIRTUAL */
+
+.thermal-room {
+    position: relative;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #dce9f1, #a8c2d2);
+    box-shadow: 0 15px 40px rgba(22, 48, 68, .15);
+    transition: background 1s ease;
+}
+
+.room-topline {
+    position: absolute;
+    z-index: 5;
+    top: 18px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #36546b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.room-window {
+    position: absolute;
+    top: 80px;
+    right: 8%;
+    width: 35%;
+    height: 175px;
+    overflow: hidden;
+    border: 9px solid #e9f0f4;
+    border-radius: 5px;
+    background: #8cc8e8;
+    box-shadow: 0 8px 20px rgba(25, 48, 67, .2);
+}
+
+.window-sky {
+    height: 70%;
+    background: linear-gradient(#69b9e9, #c7e8f6);
+}
+
+.window-ground {
+    height: 30%;
+    background: linear-gradient(#78a979, #3d785d);
+}
+
+.window-frame-v,
+.window-frame-h {
+    position: absolute;
+    background: #edf3f6;
+}
+
+.window-frame-v {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 6px;
+}
+
+.window-frame-h {
+    top: 70%;
+    left: 0;
+    right: 0;
+    height: 6px;
+}
+
+.room-wall {
+    position: absolute;
+    inset: 0 0 65px;
+    background: linear-gradient(120deg, rgba(255,255,255,.35), transparent);
+}
+
+.room-thermometer {
+    position: absolute;
+    top: 105px;
+    left: 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.room-thermometer span {
+    font-size: 10px;
+    color: #486477;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.room-thermometer strong {
+    font-size: clamp(32px, 5vw, 52px);
+    color: #173d56;
+    line-height: 1;
+}
+
+.room-thermometer span:last-child {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.room-unit {
+    position: absolute;
+    top: 285px;
+    right: 13%;
+    width: 155px;
+    height: 55px;
+    padding: 8px;
+    border-radius: 8px;
+    background: linear-gradient(#ffffff, #dce5eb);
+    box-shadow: 0 10px 20px rgba(20, 43, 60, .22);
+}
+
+.unit-display {
+    position: absolute;
+    top: 5px;
+    right: 12px;
+    color: #1686a5;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.unit-grille {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 9px;
+    height: 8px;
+    border-bottom: 2px solid #9aabb6;
+    border-radius: 50%;
+}
+
+.room-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: linear-gradient(#b5a58e, #8b7965);
+    transform: perspective(180px) rotateX(-4deg);
+    transform-origin: top;
+}
+
+.floor-shadow {
+    width: 100%;
+    height: 100%;
+    opacity: .2;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 95px,
+        #554839 97px
+    );
+}
+
+.room-caption {
+    position: absolute;
+    z-index: 5;
+    bottom: 12px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-shadow: 0 1px 3px #333;
+}
+
+.airflow {
+    position: absolute;
+    top: 345px;
+    right: 14%;
+    width: 145px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.airflow span {
+    height: 2px;
+    border-radius: 50%;
+    background: #36a9d1;
+    animation: airFlow 2s infinite ease-in-out;
+}
+
+.airflow span:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.airflow span:nth-child(3) {
+    animation-delay: .8s;
+}
+
+@keyframes airFlow {
+    0% { transform: translateX(0); opacity: .2; }
+    50% { transform: translateX(-25px); opacity: 1; }
+    100% { transform: translateX(0); opacity: .2; }
+}
+
+.thermal-room.heating {
+    background: linear-gradient(145deg, #f3d5b7, #d99c77);
+}
+
+.thermal-room.heating .room-thermometer strong {
+    color: #9c431f;
+}
+
+.thermal-room.heating .airflow {
+    opacity: 1;
+}
+
+.thermal-room.cooling {
+    background: linear-gradient(145deg, #d3eafa, #8ab9df);
+}
+
+.thermal-room.cooling .room-thermometer strong {
+    color: #135c91;
+}
+
+.thermal-room.cooling .airflow {
+    opacity: 1;
+}
+
+.thermal-room.cooling .airflow span {
+    background: #1686d0;
+}
+
+/* LECTURAS */
+
+.thermal-readings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.reading-card {
+    padding: 17px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+}
+
+.reading-card span {
+    display: block;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.reading-card strong {
+    display: block;
+    margin-top: 7px;
+    color: #183c55;
+    font-size: 20px;
+}
+
+/* CONSOLA */
+
+.thermal-console {
+    height: 100%;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(20, 43, 60, .07);
+}
+
+.thermal-console h3 {
+    margin: 8px 0 20px;
+    color: #193c55;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.setpoint-panel {
+    padding: 18px;
+    border-radius: 12px;
+    background: #edf5f8;
+    text-align: center;
+}
+
+.setpoint-panel > span {
+    color: #60798a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.setpoint-value {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 12px 0;
+}
+
+.setpoint-value strong {
+    min-width: 90px;
+    color: #137d9e;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.setpoint-value button {
+    width: 35px;
+    height: 35px;
+    border: 0;
+    border-radius: 50%;
+    background: #d3e6ee;
+    color: #176c87;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.thermal-console label {
+    display: block;
+    margin-top: 20px;
+    color: #42576a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.range-value {
+    margin-top: 5px;
+    color: #1686a5;
+    font-size: 13px;
+}
+
+.thermal-console input[type="range"] {
+    width: 100%;
+    accent-color: #1686a5;
+}
+
+.thermal-console hr {
+    margin: 23px 0;
+    border-color: #e2e8f0;
+}
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.mode-button {
+    padding: 11px 3px;
+    border: 1px solid #dce5eb;
+    border-radius: 7px;
+    background: #f7f9fb;
+    color: #536779;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.mode-button.active {
+    border-color: #1686a5;
+    background: #1686a5;
+    color: white;
+}
+
+.controller-state {
+    margin-top: 22px;
+    padding: 15px;
+    border-left: 4px solid #1686a5;
+    border-radius: 5px;
+    background: #f3f7f9;
+}
+
+.controller-state span {
+    display: block;
+    color: #75899a;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.controller-state strong {
+    display: block;
+    margin: 7px 0;
+    color: #1d506c;
+    font-size: 17px;
+}
+
+.controller-state p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.simulation-actions {
+    display: grid;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.simulation-actions button {
+    padding: 12px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+}
+
+.start-button {
+    background: #1686a5;
+    color: white;
+}
+
+.pause-button {
+    background: #e9eff3;
+    color: #36546b;
+}
+
+.reset-button {
+    background: #f5e9e7;
+    color: #9a493e;
+}
+
+.simulation-note {
+    margin: 18px 0 0;
+    color: #8493a1;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+    .thermal-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .thermal-room {
+        min-height: 370px;
+    }
+
+    .room-window {
+        top: 90px;
+        right: 5%;
+        width: 40%;
+        height: 135px;
+    }
+
+    .room-thermometer {
+        top: 110px;
+        left: 5%;
+    }
+
+    .room-unit {
+        top: 265px;
+        right: 8%;
+        width: 125px;
+    }
+
+    .airflow {
+        top: 325px;
+        right: 8%;
+        width: 120px;
+    }
+
+    .thermal-readings {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .room-caption {
+        font-size: 9px;
+    }
+
+    .thermal-console {
+        padding: 20px;
+    }
+}
+```
