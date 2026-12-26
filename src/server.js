@@ -13,6 +13,8 @@ const publicacionesRoute = require("../routes/publicaciones");
 
 const systemRoute = require("../routes/system");
 
+const controlTermicoRoute = require("../routes/control-termico");
+
 const assistant =
 require("../catalog_engine/ai_query/assistant");
 const { resolverPublico } = require("../seo_comercial/public_gate/resolver_publico");
@@ -374,6 +376,9 @@ app.post("/cotizacion", (req, res) => {
     // =========================
 
     app.use("/knowhow", publicacionesRoute);
+
+
+app.use("/control-termico", controlTermicoRoute);
 
 
     // =========================
