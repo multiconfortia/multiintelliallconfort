@@ -43,8 +43,8 @@
     {
       "@type": "Service",
       "@id": seo.canonical + "#servicio",
-      "name": "Ingeniería y soluciones de sistemas VRF",
-      "serviceType": "Diseño, selección e integración de sistemas VRF",
+      "name": (typeof datos_estructurados !== "undefined" && datos_estructurados.nombre_servicio) || "Soluciones de ingeniería HVACR",
+      "serviceType": (typeof datos_estructurados !== "undefined" && datos_estructurados.tipo_servicio) || "Ingeniería, diseño e integración de soluciones de calefacción, refrigeración y aire acondicionado",
       "description": seo.description,
       "url": seo.canonical,
       "provider": {
@@ -52,6 +52,29 @@
         "name": "MULTICONFORT INGENIERIA AMBIENTAL",
         "url": "https://www.multiconfort.com.mx/"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.multiconfort.com.mx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": categoria.charAt(0).toUpperCase() + categoria.slice(1),
+          "item": "https://www.multiconfort.com.mx/" + categoria + "/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": seo.title,
+          "item": seo.canonical
+        }
+      ]
     }
   ]
 }).replace(/</g, "\\u003c") %>
@@ -83,7 +106,7 @@ figcaption{font-size:13px;color:#667}
 <%- include("../partials/navbar") %>
 <main>
 <article>
-<h1><%= seo.title %></h1>
+<h1><%= contenido.h1 || seo.title %></h1>
 <div class="intro"><p><%= contenido.introduccion %></p></div>
 <% contenido.secciones.forEach(function(seccion){ %>
 <section>
